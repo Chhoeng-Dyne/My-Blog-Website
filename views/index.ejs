@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Blog</title>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/style.css" />
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+
+  <!-- Tailwind (optional, for extra styling or hover effects) -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- Google Fonts: Roboto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet" />
+</head>
+
+<body>
+
+  <!-- NAVIGATION BAR -->
+  <%- include("partials/nav") %>
+
+  <!-- HERO / WELCOME SECTION -->
+  <div class="px-4 py-5 my-5 text-center">
+    <h1 class="display-5 fw-bold text-body-emphasis">Welcome to My Blog</h1>
+    <div class="col-lg-6 mx-auto">
+      <p class="lead mb-4">
+        A place to share thoughts, ideas, and stories. Create, edit, and
+        manage your posts with ease.
+      </p>
+      <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+        <!-- Button to create a new post -->
+        <a href="/new" class="btn !bg-[#DB1A1A] text-white btn-lg px-4 gap-3
+                    hover:!bg-[#a81414] hover:scale-105 hover:-translate-y-1
+                    shadow-md hover:shadow-xl transition duration-300">
+          Write a New Post
+        </a>
+      </div>
+    </div>
+  </div>
+  <!-- POSTS SECTION (RESPONSIVE GRID) -->
+  <div class="container py-5">
+    <!-- Show message if no posts -->
+    <% if(posts.length===0) { %>
+      <p class="text-center text-gray-500">No posts yet. Write your first one!</p>
+      <% } %>
+
+        <!-- Bootstrap row for responsive grid -->
+        <div class="row g-4">
+          <% posts.forEach((post, i)=> { %>
+            <div class="col-12 col-lg-6">
+              <!-- Single Post Card -->
+              <div class="bg-[#FFF6F6] p-4 shadow-lg rounded-lg h-100">
+                <!-- Post Title -->
+                <h2 class="display-6 fw-bold mb-3 !text-[#2C687B] fs-2">
+                  <%= post.title %>
+                </h2>
+
+                <!-- Post Excerpt -->
+                <p class="lead mb-3">
+                  <%= post.content.substring(0, 150) %>
+                </p>
+
+                <!-- Post Date -->
+                <p class="text-muted mb-4">
+                  <%= post.date %>
+                </p>
+
+                <!-- Action Buttons -->
+                <div class="d-flex gap-2">
+                  <!-- Delete Button -->
+                  <form action="/delete/<%= post.id %>" method="POST">
+                    <button type="submit" class="btn !bg-[#DB1A1A] text-white btn-lg px-4
+                           hover:!bg-[#a81414] hover:scale-105 hover:-translate-y-1
+                           shadow-md hover:shadow-xl transition duration-300">
+                      Delete
+                    </button>
+                  </form>
+
+                  <!-- Edit Button -->
+                  <a href="/edit/<%= post.id %>" class="btn btn-outline-secondary btn-lg px-4">
+                    Edit
+                  </a>
+                </div>
+              </div>
+            </div>
+            <% }) %>
+        </div>
+  </div>
+
+  <!-- Footer -->
+   <%- include("partials/footer") %>
+
+  <!-- script (JavaScript file) -->
+  <script src="/script.js"></script>
+</body>
+
+</html>

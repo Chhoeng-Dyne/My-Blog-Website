@@ -1,0 +1,39 @@
+* {
+  font-family: "Roboto", sans-serif;
+}
+
+body {
+  height: 100vh;
+}
+
+/* navigation bar start*/
+.navbar-custom {
+  background-color: #fff6f6;
+}
+
+.new-post,
+.brand-text {
+  color: black;
+  transition: 0.3s;
+}
+
+.new-post:hover,
+.brand-text:hover {
+  color: #db1a1a;
+}
+
+.new-post-btn {
+  text-decoration: none;
+  border-radius: 10px;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.new-post-btn:hover {
+  border-color: #db1a1a;
+}
+/* navigation bar end */
